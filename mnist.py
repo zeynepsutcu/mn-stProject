@@ -78,24 +78,25 @@ def train_epoch(model, device, train_loader, optimizer, loss_function):
             running_loss=0.0
 
 #evaluation
-def evaluation(mdoel,test_loader,device):
+def evaluation(model,test_loader,device):
     model.eval()
     correct=0
     total=0
     with torch.no_grad():
         for inputs, targets in test_loader:
-            inputs, targets = inputs.to(device), target.to(device)
+            inputs, targets = inputs.to(device), targets.to(device)
             outputs=model(inputs)
             _, predicted=outputs.max(1)
             total+=targets.size(0)
             correct+=predicted.eq(targets).sum().item()
 
     accuracy=100.*correct/total
+    return accuracy
 
 #training loop
 num_epochs=10
 for epoch in range(num_epochs):
     print(f'\nEpoch: {epoch+1}')
-    train_epoch(model, test_loader,device)
+    train_epoch(model, device, train_loader, optimizer, loss_function)
     accuracy=evaluation(model, test_loader, device)
     print(f'Test Accuracy: {accuracy:.2f}%')
